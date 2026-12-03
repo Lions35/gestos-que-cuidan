@@ -74,7 +74,7 @@ export function Cartografia({ modoInicial, onSalir }: Props) {
           centerOnInit
           wheel={{ step: 0.15 }}
           doubleClick={{ disabled: true }}
-          onTransformed={(_, s) => setEscala(s.scale)}
+          onTransform={(_ref, s) => setEscala(s.scale)}
         >
           <TransformComponent wrapperClass="!h-full !w-full bg-paper" contentClass="!h-full !w-full !flex items-center justify-center">
             <div
@@ -101,7 +101,7 @@ export function Cartografia({ modoInicial, onSalir }: Props) {
                     className="absolute -translate-x-1/2 -translate-y-1/2"
                     style={{ left: `${p.posicion.x * 100}%`, top: `${p.posicion.y * 100}%`, transform: `translate(-50%,-50%) scale(${1 / escala})` }}
                   >
-                    {sel && <span className="marcador-pulso absolute inset-0 rounded-full border border-accent-brand" />}
+                    {sel && <span className="marcador-pulso pointer-events-none absolute inset-0 -z-0 rounded-full border border-accent-brand" />}
                     <span
                       className={`relative flex h-8 w-8 items-center justify-center rounded-full border font-mono text-[11px] transition-colors ${
                         sel
