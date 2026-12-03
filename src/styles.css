@@ -62,6 +62,11 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-paper: var(--paper);
+  --color-accent-brand: var(--accent-brand);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -74,8 +79,11 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.985 0.002 90);
+  --foreground: oklch(0.22 0 0);
+  --paper: oklch(0.95 0.003 90);
+  --grid: oklch(0.86 0.003 90);
+  --accent-brand: oklch(0.5 0.13 35);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -85,7 +93,7 @@
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.5 0.005 90);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
@@ -154,3 +162,10 @@
     color: var(--color-foreground);
   }
 }
+
+body { font-family: var(--font-sans); }
+@keyframes pulso { from { transform: scale(1); opacity: .9 } to { transform: scale(2.2); opacity: 0 } }
+.marcador-pulso { animation: pulso 1.6s ease-out infinite; }
+@keyframes ficha { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+.ficha-entrada { animation: ficha .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .marcador-pulso, .ficha-entrada { animation: none; } }

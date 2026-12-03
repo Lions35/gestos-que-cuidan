@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All editable map content (stops, route, categories, map image) lives in src/data/recorrido.ts; why: user must edit content without touching components.
+- Marker and route coordinates are 0–1 fractions of the map image; why: positions stay correct at any screen size.
+- Zoom/pan uses react-zoom-pan-pinch; why: handles wheel, pinch and touch correctly.
