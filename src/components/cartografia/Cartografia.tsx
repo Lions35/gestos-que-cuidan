@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
-import { Maximize2, Minus, Plus } from "lucide-react";
-import { MAPA, PARADAS, RUTA } from "@/data/recorrido";
+import { Maximize2, Minus, Plus, Volume2, VolumeX } from "lucide-react";
+import { AMBIENTE, MAPA, PARADAS, RUTA } from "@/data/recorrido";
 import { MapaBase } from "./MapaBase";
 import { Ficha } from "./Ficha";
 
@@ -14,7 +14,23 @@ export function Cartografia({ modoInicial, onSalir }: Props) {
   const [activa, setActiva] = useState<number | null>(modoInicial === "guiado" ? 0 : null);
   const [visitadas, setVisitadas] = useState<Set<number>>(() => new Set(modoInicial === "guiado" ? [0] : []));
   const [escala, setEscala] = useState(1);
+  const [ambiente, setAmbiente] = useState(false);
   const zoom = useRef<ReactZoomPanPinchRef>(null);
+  const ambienteRef = useRef<HTMLAudioElement>(null);
+
+  const alternarAmbiente = () => {
+    const el = ambienteRef.current;
+    if (!el) return;
+    if (el.paused) {
+      void el
+        .play()
+        .then(() => setAmbiente(true))
+        .catch(() => setAmbiente(false));
+    } else {
+      el.pause();
+      setAmbiente(false);
+    }
+  };
 
   const abrir = (i: number) => {
     setActiva(i);
@@ -57,6 +73,18 @@ export function Cartografia({ modoInicial, onSalir }: Props) {
           ))}
         </div>
         <div className="col-span-2 flex items-center gap-3 md:col-span-1 md:justify-end">
+          {AMBIENTE && (
+            <button
+              onClick={alternarAmbiente}
+              aria-label={ambiente ? "Silenciar ambiente del barrio" : "Activar ambiente del barrio"}
+              aria-pressed={ambiente}
+              className={`shrink-0 border border-foreground/20 p-1.5 hover:text-accent-brand ${
+                ambiente ? "border-accent-brand text-accent-brand" : "text-muted-foreground"
+              }`}
+            >
+              {ambiente ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+            </button>
+          )}
           <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
             {modo === "guiado" ? "Avance" : "Visitadas"} {avance}/{PARADAS.length}
           </span>
@@ -142,6 +170,7 @@ export function Cartografia({ modoInicial, onSalir }: Props) {
           </div>
         )}
       </div>
+      {AMBIENTE && <audio ref={ambienteRef} src={AMBIENTE.url} loop preload="none" hidden />}
     </div>
   );
 }

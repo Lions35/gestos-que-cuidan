@@ -1,4 +1,6 @@
 import mapaOriginal from "@/assets/mapa_san_pedro_apostol.png.asset.json";
+import audioPrueba from "@/assets/gesto_prueba.mp3.asset.json";
+import ambientePrueba from "@/assets/ambiente_prueba.mp3.asset.json";
 /**
  * Datos editables de la cartografía.
  * Coordenadas: fracciones relativas (0–1) del ancho (x) y alto (y) de la imagen del mapa,
@@ -15,6 +17,14 @@ export const CATEGORIAS: Record<Categoria, string> = {
 
 export type Punto = { x: number; y: number };
 
+/** Grabación de campo asociada a una parada. */
+export type AudioDeCampo = {
+  /** URL del archivo de audio. */
+  url: string;
+  /** Procedencia o nota del registro; se muestra bajo el reproductor. */
+  credito?: string;
+};
+
 export type Parada = {
   id: string;
   numero: number;
@@ -23,6 +33,8 @@ export type Parada = {
   posicion: Punto;
   /** URL de la fotografía de campo; omitir mientras no exista. */
   fotografia?: string;
+  /** Grabación de campo; omitir mientras no exista. */
+  audio?: AudioDeCampo;
   pieDeFoto: string;
   descripcion: string;
   interpretacion: string;
@@ -38,13 +50,27 @@ export const MAPA = {
   provisional: false,
 };
 
+/**
+ * Sonido de fondo que suena mientras se explora la cartografía.
+ * Poner `undefined` para ocultar el botón de ambiente.
+ */
+export const AMBIENTE: AudioDeCampo | undefined = {
+  url: ambientePrueba.url,
+  credito: "Ruido de fondo sintetizado · no es una grabación de campo",
+};
+
 const TEXTO_PROVISIONAL =
   "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.";
 const INTERPRETACION_PROVISIONAL =
   "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.";
 
 export const PARADAS: Parada[] = ([
-  { categoria: "hospitalidad", posicion: { x: 0.158, y: 0.569 }, titulo: "Parada de prueba 01 — Umbral" },
+  {
+    categoria: "hospitalidad",
+    posicion: { x: 0.158, y: 0.569 },
+    titulo: "Parada de prueba 01 — Umbral",
+    audio: { url: audioPrueba.url, credito: "Tono de prueba sintetizado · no es una grabación de campo" },
+  },
   { categoria: "cuidado", posicion: { x: 0.344, y: 0.479 }, titulo: "Parada de prueba 02 — Banqueta" },
   { categoria: "convivencia", posicion: { x: 0.423, y: 0.489 }, titulo: "Parada de prueba 03 — Esquina" },
   { categoria: "cuidado", posicion: { x: 0.432, y: 0.357 }, titulo: "Parada de prueba 04 — Patio" },
