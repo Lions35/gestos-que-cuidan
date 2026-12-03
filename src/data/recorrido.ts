@@ -44,15 +44,20 @@ const INTERPRETACION_PROVISIONAL =
   "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.";
 
 export const PARADAS: Parada[] = ([
-  { numero: 1, categoria: "hospitalidad", posicion: { x: 0.158, y: 0.569 }, titulo: "Parada de prueba 01 — Umbral" },
-  { numero: 2, categoria: "cuidado", posicion: { x: 0.344, y: 0.479 }, titulo: "Parada de prueba 02 — Banqueta" },
-  { numero: 3, categoria: "convivencia", posicion: { x: 0.432, y: 0.357 }, titulo: "Parada de prueba 03 — Esquina" },
-  { numero: 4, categoria: "cuidado", posicion: { x: 0.740, y: 0.475 }, titulo: "Parada de prueba 04 — Patio" },
-  { numero: 5, categoria: "hospitalidad", posicion: { x: 0.828, y: 0.188 }, titulo: "Parada de prueba 05 — Atrio" },
-  { numero: 6, categoria: "convivencia", posicion: { x: 0.267, y: 0.291 }, titulo: "Parada de prueba 06 — Plaza" },
-] satisfies Omit<Parada, "id" | "pieDeFoto" | "descripcion" | "interpretacion" | "provisional">[]).map((p) => ({
+  { categoria: "hospitalidad", posicion: { x: 0.158, y: 0.569 }, titulo: "Parada de prueba 01 — Umbral" },
+  { categoria: "cuidado", posicion: { x: 0.344, y: 0.479 }, titulo: "Parada de prueba 02 — Banqueta" },
+  { categoria: "convivencia", posicion: { x: 0.423, y: 0.489 }, titulo: "Parada de prueba 03 — Esquina" },
+  { categoria: "cuidado", posicion: { x: 0.432, y: 0.357 }, titulo: "Parada de prueba 04 — Patio" },
+  { categoria: "hospitalidad", posicion: { x: 0.557, y: 0.381 }, titulo: "Parada de prueba 05 — Pasaje" },
+  { categoria: "convivencia", posicion: { x: 0.740, y: 0.475 }, titulo: "Parada de prueba 06 — Patio" },
+  { categoria: "cuidado", posicion: { x: 0.813, y: 0.293 }, titulo: "Parada de prueba 07 — Linderos" },
+  { categoria: "hospitalidad", posicion: { x: 0.828, y: 0.188 }, titulo: "Parada de prueba 08 — Atrio" },
+  { categoria: "convivencia", posicion: { x: 0.542, y: 0.277 }, titulo: "Parada de prueba 09 — Andén" },
+  { categoria: "cuidado", posicion: { x: 0.267, y: 0.291 }, titulo: "Parada de prueba 10 — Plaza" },
+] satisfies Omit<Parada, "id" | "numero" | "pieDeFoto" | "descripcion" | "interpretacion" | "provisional">[]).map((p, i) => ({
   ...p,
-  id: `parada-${p.numero}`,
+  id: `parada-${i + 1}`,
+  numero: i + 1,
   pieDeFoto: "Fotografía de campo pendiente",
   descripcion: TEXTO_PROVISIONAL,
   interpretacion: INTERPRETACION_PROVISIONAL,
