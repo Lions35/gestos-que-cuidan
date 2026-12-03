@@ -1,3 +1,4 @@
+import mapaOriginal from "@/assets/mapa_san_pedro_apostol.png.asset.json";
 /**
  * Datos editables de la cartografía.
  * Coordenadas: fracciones relativas (0–1) del ancho (x) y alto (y) de la imagen del mapa,
@@ -30,11 +31,11 @@ export type Parada = {
 
 export const MAPA = {
   /** Sustituir por la URL del mapa original de San Pedro Apóstol. */
-  imagen: undefined as string | undefined,
+  imagen: mapaOriginal.url as string | undefined,
   /** Proporción real de la imagen (ancho / alto). */
-  ancho: 1600,
-  alto: 1100,
-  provisional: true,
+  ancho: 4096,
+  alto: 3192,
+  provisional: false,
 };
 
 const TEXTO_PROVISIONAL =
@@ -43,12 +44,12 @@ const INTERPRETACION_PROVISIONAL =
   "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.";
 
 export const PARADAS: Parada[] = ([
-  { numero: 1, categoria: "hospitalidad", posicion: { x: 0.14, y: 0.78 }, titulo: "Parada de prueba 01 — Umbral" },
-  { numero: 2, categoria: "cuidado", posicion: { x: 0.3, y: 0.6 }, titulo: "Parada de prueba 02 — Banqueta" },
-  { numero: 3, categoria: "convivencia", posicion: { x: 0.45, y: 0.42 }, titulo: "Parada de prueba 03 — Esquina" },
-  { numero: 4, categoria: "cuidado", posicion: { x: 0.6, y: 0.5 }, titulo: "Parada de prueba 04 — Patio" },
-  { numero: 5, categoria: "hospitalidad", posicion: { x: 0.72, y: 0.3 }, titulo: "Parada de prueba 05 — Atrio" },
-  { numero: 6, categoria: "convivencia", posicion: { x: 0.86, y: 0.2 }, titulo: "Parada de prueba 06 — Plaza" },
+  { numero: 1, categoria: "hospitalidad", posicion: { x: 0.189, y: 0.575 }, titulo: "Parada de prueba 01 — Umbral" },
+  { numero: 2, categoria: "cuidado", posicion: { x: 0.293, y: 0.359 }, titulo: "Parada de prueba 02 — Banqueta" },
+  { numero: 3, categoria: "convivencia", posicion: { x: 0.454, y: 0.368 }, titulo: "Parada de prueba 03 — Esquina" },
+  { numero: 4, categoria: "cuidado", posicion: { x: 0.736, y: 0.481 }, titulo: "Parada de prueba 04 — Patio" },
+  { numero: 5, categoria: "hospitalidad", posicion: { x: 0.645, y: 0.556 }, titulo: "Parada de prueba 05 — Atrio" },
+  { numero: 6, categoria: "convivencia", posicion: { x: 0.527, y: 0.562 }, titulo: "Parada de prueba 06 — Plaza" },
 ] satisfies Omit<Parada, "id" | "pieDeFoto" | "descripcion" | "interpretacion" | "provisional">[]).map((p) => ({
   ...p,
   id: `parada-${p.numero}`,
@@ -63,16 +64,17 @@ export const PARADAS: Parada[] = ([
  * se pueden añadir vértices intermedios para seguir las calles del mapa.
  */
 export const RUTA: Punto[] = [
-  { x: 0.06, y: 0.86 },
-  { x: 0.14, y: 0.78 },
-  { x: 0.22, y: 0.72 },
-  { x: 0.3, y: 0.6 },
-  { x: 0.38, y: 0.5 },
-  { x: 0.45, y: 0.42 },
-  { x: 0.53, y: 0.47 },
-  { x: 0.6, y: 0.5 },
-  { x: 0.66, y: 0.38 },
-  { x: 0.72, y: 0.3 },
-  { x: 0.8, y: 0.26 },
-  { x: 0.86, y: 0.2 },
+  { x: 0.189, y: 0.575 },
+  { x: 0.220, y: 0.470 },
+  { x: 0.245, y: 0.371 },
+  { x: 0.293, y: 0.359 },
+  { x: 0.381, y: 0.362 },
+  { x: 0.454, y: 0.368 },
+  { x: 0.513, y: 0.374 },
+  { x: 0.608, y: 0.414 },
+  { x: 0.736, y: 0.481 },
+  { x: 0.707, y: 0.602 },
+  { x: 0.645, y: 0.556 },
+  { x: 0.586, y: 0.556 },
+  { x: 0.527, y: 0.562 },
 ];
