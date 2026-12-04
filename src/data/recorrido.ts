@@ -1,5 +1,12 @@
 import mapaOriginal from "@/assets/mapa_san_pedro_apostol.png.asset.json";
-import audioPrueba from "@/assets/gesto_prueba.mp3.asset.json";
+import a0 from "@/assets/audio_pajaro.m4a.asset.json";
+import a1 from "@/assets/sonido_tele_y_ruido_vial.m4a.asset.json";
+import a2 from "@/assets/perros_y_esmeril.m4a.asset.json";
+import a3 from "@/assets/sonido_tortillas.m4a.asset.json";
+import a4 from "@/assets/mz_13_5.m4a.asset.json";
+import a5 from "@/assets/callejon_del_sabino_musica.m4a.asset.json";
+import a6 from "@/assets/fierro_viejo.m4a.asset.json";
+import a7 from "@/assets/calle_de_las_fuentes_sonido_autos.m4a.asset.json";
 import ambientePrueba from "@/assets/ambiente_prueba.mp3.asset.json";
 /**
  * Datos editables de la cartografía.
@@ -68,16 +75,15 @@ export const PARADAS: Parada[] = ([
   {
     categoria: "hospitalidad",
     posicion: { x: 0.158, y: 0.569 },
-    titulo: "Parada de prueba 01 — Umbral",
-    audio: { url: audioPrueba.url, credito: "Tono de prueba sintetizado · no es una grabación de campo" },
+    titulo: "Parada de prueba 01 — Umbral", audio: { url: a0.url, credito: "Grabación de campo: Audio pájaro · ubicación por confirmar" },
   },
-  { categoria: "cuidado", posicion: { x: 0.344, y: 0.479 }, titulo: "Parada de prueba 02 — Banqueta" },
-  { categoria: "convivencia", posicion: { x: 0.423, y: 0.489 }, titulo: "Parada de prueba 03 — Esquina" },
-  { categoria: "cuidado", posicion: { x: 0.432, y: 0.357 }, titulo: "Parada de prueba 04 — Patio" },
-  { categoria: "hospitalidad", posicion: { x: 0.557, y: 0.381 }, titulo: "Parada de prueba 05 — Pasaje" },
-  { categoria: "convivencia", posicion: { x: 0.740, y: 0.475 }, titulo: "Parada de prueba 06 — Patio" },
-  { categoria: "cuidado", posicion: { x: 0.813, y: 0.293 }, titulo: "Parada de prueba 07 — Linderos" },
-  { categoria: "hospitalidad", posicion: { x: 0.828, y: 0.188 }, titulo: "Parada de prueba 08 — Atrio" },
+  { categoria: "cuidado", posicion: { x: 0.344, y: 0.479 }, titulo: "Parada de prueba 02 — Banqueta", audio: { url: a1.url, credito: "Grabación de campo: Sonido tele y ruido vial · ubicación por confirmar" } },
+  { categoria: "convivencia", posicion: { x: 0.423, y: 0.489 }, titulo: "Parada de prueba 03 — Esquina", audio: { url: a2.url, credito: "Grabación de campo: Perros y esmeril · ubicación por confirmar" } },
+  { categoria: "cuidado", posicion: { x: 0.432, y: 0.357 }, titulo: "Parada de prueba 04 — Patio", audio: { url: a3.url, credito: "Grabación de campo: Sonido tortillas · ubicación por confirmar" } },
+  { categoria: "hospitalidad", posicion: { x: 0.557, y: 0.381 }, titulo: "Parada de prueba 05 — Pasaje", audio: { url: a4.url, credito: "Grabación de campo: Mz 13 5 · ubicación por confirmar" } },
+  { categoria: "convivencia", posicion: { x: 0.740, y: 0.475 }, titulo: "Parada de prueba 06 — Patio", audio: { url: a5.url, credito: "Grabación de campo: Callejón del Sabino, música · ubicación por confirmar" } },
+  { categoria: "cuidado", posicion: { x: 0.813, y: 0.293 }, titulo: "Parada de prueba 07 — Linderos", audio: { url: a6.url, credito: "Grabación de campo: Fierro viejo · ubicación por confirmar" } },
+  { categoria: "hospitalidad", posicion: { x: 0.828, y: 0.188 }, titulo: "Parada de prueba 08 — Atrio", audio: { url: a7.url, credito: "Grabación de campo: Calle de Las Fuentes, sonido autos · ubicación por confirmar" } },
   { categoria: "convivencia", posicion: { x: 0.542, y: 0.277 }, titulo: "Parada de prueba 09 — Andén" },
   { categoria: "cuidado", posicion: { x: 0.267, y: 0.291 }, titulo: "Parada de prueba 10 — Plaza" },
 ] satisfies Omit<Parada, "id" | "numero" | "pieDeFoto" | "descripcion" | "interpretacion" | "provisional">[]).map((p, i) => ({
