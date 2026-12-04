@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Cartografia, type Modo } from "@/components/cartografia/Cartografia";
+import { Introduccion } from "@/components/introduccion/Introduccion";
 import { PARADAS } from "@/data/recorrido";
+import { debeMostrarIntro } from "@/lib/intro-visita";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,6 +21,20 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [modo, setModo] = useState<Modo | null>(null);
+  const [intro, setIntro] = useState(true);
+  const visitaRevisada = useRef(false);
+
+  useEffect(() => {
+    if (visitaRevisada.current) return;
+    visitaRevisada.current = true;
+    try {
+      setIntro(debeMostrarIntro(sessionStorage));
+    } catch {
+      setIntro(true);
+    }
+  }, []);
+
+  if (intro) return <Introduccion onEntrar={() => setIntro(false)} />;
   if (modo) return <Cartografia modoInicial={modo} onSalir={() => setModo(null)} />;
 
   return (
@@ -34,7 +50,7 @@ function Index() {
       <div className="relative mx-auto grid min-h-screen max-w-6xl grid-rows-[auto_1fr_auto] px-6 py-6 md:px-10 md:py-10">
         <div className="flex justify-between border-b border-foreground/20 pb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
           <span>Cartografía narrativa</span>
-          <span>19°18′ N · 99°08′ O</span>
+          <span>19°17′43″ N · 99°10′21″ O</span>
         </div>
         <div className="grid content-center gap-10 py-12 md:grid-cols-12">
           <div className="md:col-span-8">

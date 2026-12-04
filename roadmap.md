@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Introducción con globo local, acceso a la portada y coordenadas corregidas
 - [x] Audio por parada: reproductor dentro de la ficha
 - [x] Ambiente del barrio: botón de silencio en la barra superior de la cartografía
 - [ ] Sustituir los dos audios de prueba por grabaciones reales de la usuaria
