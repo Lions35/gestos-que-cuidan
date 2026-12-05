@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { Cartografia, type Modo } from "@/components/cartografia/Cartografia";
+import { useState } from "react";
+import { Cartografia } from "@/components/cartografia/Cartografia";
 import { Introduccion } from "@/components/introduccion/Introduccion";
 import { PARADAS } from "@/data/recorrido";
-import { debeMostrarIntro } from "@/lib/intro-visita";
+import { abrirIntroduccion, entrarCartografia, PORTADA, type EstadoEntrada } from "@/lib/navegacion-entrada";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,22 +20,14 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [modo, setModo] = useState<Modo | null>(null);
-  const [intro, setIntro] = useState(true);
-  const visitaRevisada = useRef(false);
+  const [entrada, setEntrada] = useState<EstadoEntrada>(PORTADA);
 
-  useEffect(() => {
-    if (visitaRevisada.current) return;
-    visitaRevisada.current = true;
-    try {
-      setIntro(debeMostrarIntro(sessionStorage));
-    } catch {
-      setIntro(true);
-    }
-  }, []);
-
-  if (intro) return <Introduccion onEntrar={() => setIntro(false)} />;
-  if (modo) return <Cartografia modoInicial={modo} onSalir={() => setModo(null)} />;
+  if (entrada.pantalla === "introduccion" && entrada.modo) {
+    return <Introduccion onEntrar={() => setEntrada(entrarCartografia)} />;
+  }
+  if (entrada.pantalla === "cartografia" && entrada.modo) {
+    return <Cartografia modoInicial={entrada.modo} onSalir={() => setEntrada(PORTADA)} />;
+  }
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background">
@@ -66,10 +58,10 @@ function Index() {
               A través de fotografías, observaciones y notas de campo, la cartografía propone leer el espacio urbano desde el cuidado, la hospitalidad y la convivencia.
             </p>
             <div className="flex flex-col gap-3">
-              <button onClick={() => setModo("guiado")} className="flex items-center justify-between bg-accent-brand px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] text-background transition-opacity hover:opacity-90">
+              <button onClick={() => setEntrada(abrirIntroduccion("guiado"))} className="flex items-center justify-between bg-accent-brand px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] text-background transition-opacity hover:opacity-90">
                 Iniciar recorrido <span aria-hidden>→</span>
               </button>
-              <button onClick={() => setModo("libre")} className="flex items-center justify-between border border-foreground px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background">
+              <button onClick={() => setEntrada(abrirIntroduccion("libre"))} className="flex items-center justify-between border border-foreground px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background">
                 Explorar cartografía <span aria-hidden>↗</span>
               </button>
             </div>
