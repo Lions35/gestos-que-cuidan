@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { GloboIntro } from "./GloboIntro";
 
@@ -9,39 +9,18 @@ export function Introduccion({ onEntrar }: { onEntrar: () => void }) {
   const [listo, setListo] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saliendo, setSaliendo] = useState(false);
-  const temporizador = useRef<number | null>(null);
   const terminar = useCallback(() => setListo(true), []);
-
-  useEffect(
-    () => () => {
-      if (temporizador.current !== null) window.clearTimeout(temporizador.current);
-    },
-    [],
-  );
 
   const salir = () => {
     if (saliendo) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      onEntrar();
-      return;
-    }
     setSaliendo(true);
-    temporizador.current = window.setTimeout(onEntrar, 650);
+    onEntrar();
   };
 
   return (
     <main
-      className={`intro-transicion fixed inset-0 z-50 flex min-h-screen flex-col overflow-hidden bg-background transition-opacity duration-700 ${
-        saliendo ? "opacity-0" : "opacity-100"
-      }`}
+      className="fixed inset-0 z-50 flex min-h-screen flex-col overflow-hidden bg-background"
       aria-label="Introducción geográfica a Gestos que cuidan"
-      onTransitionEnd={(evento) => {
-        if (saliendo && evento.propertyName === "opacity" && temporizador.current !== null) {
-          window.clearTimeout(temporizador.current);
-          temporizador.current = null;
-          onEntrar();
-        }
-      }}
     >
       <header className="relative z-10 flex justify-center px-6 pb-2 pt-12 text-center md:pt-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground">Gestos que cuidan</p>
@@ -55,7 +34,7 @@ export function Introduccion({ onEntrar }: { onEntrar: () => void }) {
         Saltar introducción
       </button>
 
-      <div className="relative min-h-0 flex-1">
+      <div className={`relative min-h-0 flex-1 ${saliendo ? "intro-acercar" : ""}`}>
         <GloboIntro onTerminar={terminar} onEtapa={setEtapa} onError={setError} />
       </div>
 

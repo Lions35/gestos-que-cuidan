@@ -170,7 +170,38 @@ body { font-family: var(--font-sans); }
 .ficha-entrada { animation: ficha .35s ease-out; }
 @keyframes intro-etapa { from { opacity: 0 } to { opacity: 1 } }
 .intro-etapa { animation: intro-etapa .7s ease-out; }
+/* Transición intro → mapa: niebla de degradados radiales (solo transform/opacity) */
+@keyframes intro-acercar { from { transform: scale(1) } to { transform: scale(2.6) } }
+.intro-acercar { animation: intro-acercar 1.2s cubic-bezier(.55,0,.75,.4) forwards; transform-origin: 50% 50%; will-change: transform; }
+.niebla { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
+.nube { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; will-change: transform, opacity;
+  background: radial-gradient(closest-side, oklch(0.99 0.002 90 / .95), oklch(0.95 0.003 90 / .7) 45%, oklch(0.93 0.003 90 / 0) 100%); }
+.nube-1 { left: -45vmax; top: -45vmax; --dx: 40vmax; --dy: 35vmax; }
+.nube-2 { right: -45vmax; top: -40vmax; --dx: -40vmax; --dy: 35vmax; }
+.nube-3 { left: -45vmax; bottom: -45vmax; --dx: 40vmax; --dy: -35vmax; }
+.nube-4 { right: -45vmax; bottom: -45vmax; --dx: -40vmax; --dy: -35vmax; }
+.nube-5 { left: 50%; top: -60vmax; margin-left: -45vmax; --dx: 0px; --dy: 45vmax; }
+.nube-centro { left: 50%; top: 50%; margin: -45vmax 0 0 -45vmax; --dx: 0px; --dy: 0px; background: radial-gradient(closest-side, oklch(0.985 0.002 90), oklch(0.96 0.003 90 / .8) 60%, oklch(0.96 0.003 90 / 0)); }
+@keyframes nube-entra { from { opacity: 0; transform: translate(0,0) scale(.6) } to { opacity: 1; transform: translate(var(--dx),var(--dy)) scale(1.9) } }
+@keyframes nube-sale { from { opacity: 1; transform: translate(var(--dx),var(--dy)) scale(1.9) } to { opacity: 0; transform: translate(calc(var(--dx) * 1.4),calc(var(--dy) * 1.4)) scale(2.6) } }
+@keyframes centro-entra { from { opacity: 0; transform: scale(.3) } to { opacity: 1; transform: scale(2) } }
+@keyframes centro-sale { from { opacity: 1; transform: scale(2) } to { opacity: 0; transform: scale(2.8) } }
+.niebla-cubrir .nube { animation: nube-entra 1.2s cubic-bezier(.45,0,.55,1) forwards; }
+.niebla-cubrir .nube-centro { animation: centro-entra 1.2s cubic-bezier(.6,0,.6,1) forwards; }
+.niebla-disipar .nube { animation: nube-sale 1.2s cubic-bezier(.3,0,.4,1) forwards; }
+.niebla-disipar .nube-centro { animation: centro-sale 1s cubic-bezier(.3,0,.4,1) forwards; }
+/* desenfoque creciente/decreciente simulado con una capa difusa extra */
+.niebla::after { content: ""; position: absolute; inset: 0; background: var(--background); opacity: 0; }
+.niebla-cubrir::after { animation: velo-entra 1.2s ease-in forwards; }
+.niebla-disipar::after { animation: velo-sale .9s ease-out forwards; }
+@keyframes velo-entra { 0%, 55% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes velo-sale { from { opacity: 1 } to { opacity: 0 } }
+@keyframes mapa-asentar { from { transform: scale(1.08) } to { transform: scale(1) } }
+.mapa-asentar { animation: mapa-asentar 1.2s cubic-bezier(.2,.7,.3,1) forwards; }
+.niebla-suave.niebla-cubrir::after { animation: velo-sale .25s ease-in reverse forwards; }
+.niebla-suave.niebla-disipar::after { animation: velo-sale .3s ease-out forwards; }
 @media (prefers-reduced-motion: reduce) {
+  .intro-acercar, .mapa-asentar { animation: none; }
   .marcador-pulso, .ficha-entrada, .intro-etapa { animation: none; }
   .intro-transicion { transition: none !important; }
 }

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Cartografia } from "@/components/cartografia/Cartografia";
 import { Introduccion } from "@/components/introduccion/Introduccion";
 import { PARADAS } from "@/data/recorrido";
@@ -21,12 +21,58 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [entrada, setEntrada] = useState<EstadoEntrada>(PORTADA);
+  const [niebla, setNiebla] = useState<null | "cubrir" | "disipar">(null);
+  const [suave, setSuave] = useState(false);
+  const relojes = useRef<number[]>([]);
+  useEffect(() => () => relojes.current.forEach((r) => window.clearTimeout(r)), []);
+
+  const pasarAlMapa = () => {
+    if (niebla) return;
+    const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [cubrir, disipar] = reducido ? [250, 300] : [1200, 1200];
+    setSuave(reducido);
+    setNiebla("cubrir");
+    relojes.current.push(
+      window.setTimeout(() => {
+        setEntrada(entrarCartografia);
+        setNiebla("disipar");
+      }, cubrir),
+      window.setTimeout(() => setNiebla(null), cubrir + disipar),
+    );
+  };
+
+  const capaNiebla = niebla && (
+    <div aria-hidden className={`niebla niebla-${niebla} ${suave ? "niebla-suave" : ""}`}>
+      {!suave && (
+        <>
+          <span className="nube nube-1" />
+          <span className="nube nube-2" />
+          <span className="nube nube-3" />
+          <span className="nube nube-4" />
+          <span className="nube nube-5" />
+          <span className="nube nube-centro" />
+        </>
+      )}
+    </div>
+  );
 
   if (entrada.pantalla === "introduccion" && entrada.modo) {
-    return <Introduccion onEntrar={() => setEntrada(entrarCartografia)} />;
+    return (
+      <>
+        <Introduccion onEntrar={pasarAlMapa} />
+        {capaNiebla}
+      </>
+    );
   }
   if (entrada.pantalla === "cartografia" && entrada.modo) {
-    return <Cartografia modoInicial={entrada.modo} onSalir={() => setEntrada(PORTADA)} />;
+    return (
+      <>
+        <div className={niebla === "disipar" && !suave ? "mapa-asentar" : undefined}>
+          <Cartografia modoInicial={entrada.modo} onSalir={() => setEntrada(PORTADA)} />
+        </div>
+        {capaNiebla}
+      </>
+    );
   }
 
   return (
