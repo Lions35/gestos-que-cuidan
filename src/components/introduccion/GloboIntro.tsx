@@ -77,8 +77,9 @@ function dibujarLimite(
   progreso: number,
   color: string,
   relleno = false,
+  opacidad = 1,
 ) {
-  if (progreso <= 0) return;
+  if (progreso <= 0 || opacidad <= 0) return;
   const avance = limitar(progreso);
 
   for (const aro of arosDe(geometria)) {
@@ -129,7 +130,7 @@ function dibujarLimite(
       contexto.lineTo(interpolar(anterior[0], actual[0], restante), interpolar(anterior[1], actual[1], restante));
       break;
     }
-    contexto.globalAlpha = 0.95;
+    contexto.globalAlpha = 0.95 * opacidad;
     contexto.strokeStyle = color;
     contexto.lineWidth = relleno ? 1.8 : 1.25;
     contexto.stroke();
@@ -162,7 +163,14 @@ async function cargarLimites(): Promise<DatosLimites> {
   if (!objetoAlcaldias || objetoAlcaldias.type !== "GeometryCollection") {
     throw new Error("No se pudo construir el contorno de la Ciudad de México.");
   }
-  const cdmx = merge(topologia, objetoAlcaldias.geometries as (PoligonoTopo | MultiPoligonoTopo)[]);
+  const unionCdmx = merge(topologia, objetoAlcaldias.geometries as (PoligonoTopo | MultiPoligonoTopo)[]);
+  let exteriorCdmx: Position[] = [];
+  for (const poligono of unionCdmx.coordinates) {
+    const candidato = poligono[0];
+    if (candidato && candidato.length > exteriorCdmx.length) exteriorCdmx = candidato;
+  }
+  if (exteriorCdmx.length < 2) throw new Error("No se pudo construir el contorno exterior de la Ciudad de México.");
+  const cdmx: Limite = { type: "Polygon", coordinates: [exteriorCdmx] };
 
   const coordenadas = arosDe(geometriaColonia).flat();
   const longitudes = coordenadas.map((coordenada) => coordenada[0] ?? 0);
@@ -253,8 +261,9 @@ export function GloboIntro({ onTerminar, onEtapa, onError }: Props) {
       }
 
       if (datos) {
-        dibujarLimite(contexto, proyeccion, datos.cdmx, (transcurrido - 4500) / 1250, acento);
-        dibujarLimite(contexto, proyeccion, datos.tlalpan, (transcurrido - 9000) / 1250, acento);
+        const visibilidadAnteriores = 1 - limitar((transcurrido - 13500) / 600);
+        dibujarLimite(contexto, proyeccion, datos.cdmx, (transcurrido - 4500) / 1250, acento, false, visibilidadAnteriores);
+        dibujarLimite(contexto, proyeccion, datos.tlalpan, (transcurrido - 9000) / 1250, acento, false, visibilidadAnteriores);
         dibujarLimite(contexto, proyeccion, datos.colonia, (transcurrido - 13500) / 1500, acento, true);
       }
 
