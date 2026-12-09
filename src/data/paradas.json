@@ -10,7 +10,7 @@
   },
   {
     "numero": 2,
-    "titulo": "Parada de prueba 02 — Banqueta",
+    "titulo": "Parada 02 — Banqueta",
     "categoria": "cuidado",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
@@ -19,7 +19,7 @@
   },
   {
     "numero": 3,
-    "titulo": "Parada de prueba 03 — Esquina",
+    "titulo": "Parada 03 — Esquina",
     "categoria": "convivencia",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
@@ -28,7 +28,7 @@
   },
   {
     "numero": 4,
-    "titulo": "Parada de prueba 04 — Patio",
+    "titulo": "Parada 04 — Patio",
     "categoria": "cuidado",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
@@ -37,7 +37,7 @@
   },
   {
     "numero": 5,
-    "titulo": "Parada de prueba 05 — Pasaje",
+    "titulo": "Parada 05 — Pasaje",
     "categoria": "hospitalidad",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
@@ -46,7 +46,7 @@
   },
   {
     "numero": 6,
-    "titulo": "Parada de prueba 06 — Patio",
+    "titulo": "Parada 06 — Patio",
     "categoria": "convivencia",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
@@ -55,7 +55,7 @@
   },
   {
     "numero": 7,
-    "titulo": "Parada de prueba 07 — Linderos",
+    "titulo": "Parada 07 — Linderos",
     "categoria": "cuidado",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
@@ -64,7 +64,7 @@
   },
   {
     "numero": 8,
-    "titulo": "Parada de prueba 08 — Atrio",
+    "titulo": "Parada 08 — Atrio",
     "categoria": "hospitalidad",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
@@ -73,7 +73,7 @@
   },
   {
     "numero": 9,
-    "titulo": "Parada de prueba 09 — Andén",
+    "titulo": "Parada 09 — Andén",
     "categoria": "convivencia",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
@@ -82,7 +82,7 @@
   },
   {
     "numero": 10,
-    "titulo": "Parada de prueba 10 — Plaza",
+    "titulo": "Parada 10 — Plaza",
     "categoria": "cuidado",
     "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
     "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
