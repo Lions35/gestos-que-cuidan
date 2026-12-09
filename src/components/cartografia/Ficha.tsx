@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { CATEGORIAS, PARADAS, type Parada } from "@/data/recorrido";
-import { AudioPendiente, ReproductorAudio } from "./ReproductorAudio";
+import { ReproductorAudio } from "./ReproductorAudio";
 
 type Props = {
   parada: Parada;
@@ -66,7 +66,7 @@ export function Ficha({ parada, onCerrar, onAnterior, onSiguiente }: Props) {
             <h3 className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Interpretación</h3>
             <p className="text-sm leading-relaxed">{parada.interpretacion}</p>
           </section>
-          {parada.audio ? <ReproductorAudio audio={parada.audio} /> : <AudioPendiente />}
+          {parada.audio && <ReproductorAudio audio={parada.audio} />}
         </div>
       </div>
       <footer className="grid grid-cols-2 border-t border-foreground/15">

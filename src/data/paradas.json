@@ -1,0 +1,92 @@
+[
+  {
+    "numero": 1,
+    "titulo": "Parada de prueba 01 — Umbral",
+    "categoria": "hospitalidad",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 2,
+    "titulo": "Parada de prueba 02 — Banqueta",
+    "categoria": "cuidado",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 3,
+    "titulo": "Parada de prueba 03 — Esquina",
+    "categoria": "convivencia",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 4,
+    "titulo": "Parada de prueba 04 — Patio",
+    "categoria": "cuidado",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 5,
+    "titulo": "Parada de prueba 05 — Pasaje",
+    "categoria": "hospitalidad",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 6,
+    "titulo": "Parada de prueba 06 — Patio",
+    "categoria": "convivencia",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 7,
+    "titulo": "Parada de prueba 07 — Linderos",
+    "categoria": "cuidado",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 8,
+    "titulo": "Parada de prueba 08 — Atrio",
+    "categoria": "hospitalidad",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 9,
+    "titulo": "Parada de prueba 09 — Andén",
+    "categoria": "convivencia",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  },
+  {
+    "numero": 10,
+    "titulo": "Parada de prueba 10 — Plaza",
+    "categoria": "cuidado",
+    "actividad": "Texto provisional. Este espacio se reemplazará por la descripción redactada a partir del registro de campo.",
+    "interpretacion": "Interpretación provisional. Aquí se desarrollará la lectura de este gesto en relación con el cuidado, la hospitalidad o la convivencia.",
+    "foto": "",
+    "audio": ""
+  }
+]

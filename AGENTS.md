@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- All editable map content (stops, route, categories, map image, per-stop field recordings, ambient sound) lives in src/data/recorrido.ts; why: user must edit content without touching components.
+- Stop content (texts, photo, audio paths) lives in src/data/paradas.json; positions, route, categories, map and ambient sound live in src/data/recorrido.ts; why: user edits content by hand without touching components.
 - Marker and route coordinates are 0–1 fractions of the map image; why: positions stay correct at any screen size.
 - Zoom/pan uses react-zoom-pan-pinch; why: handles wheel, pinch and touch correctly.
